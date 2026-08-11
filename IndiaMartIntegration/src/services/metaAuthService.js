@@ -97,7 +97,7 @@ async function onboardEmbeddedAccount({ tenantId, code, wabaId, phoneNumberId })
   // 1. Exchange OAuth code for permanent/long-lived token
   let tokenData;
   if (code) {
-    tokenData = await exchangeCodeForToken(code);
+    tokenData = await exchangeCodeForToken(code);  // { access_token, token_type, expires_in }
   }
   
   // Use exchanged token or fallback to BSP system user token

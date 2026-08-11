@@ -12,7 +12,7 @@ router.post('/auth/exchange-code', validation.validateEmbeddedSignupAuth, authCo
 router.get('/auth/status', authController.getAccountStatus);
 router.post('/auth/disconnect', authController.disconnectAccount);
 
-// 2. Meta Webhook Ingestion & Handshake Endpoints
+// 2. Meta Webhook Ingestion & Handshake Endpoints method: get/post -> https://leachy-grumpily-gita.ngrok-free.dev/api/whatsapp/webhook
 router.get('/webhook', webhookController.verifyWebhook);
 router.post('/webhook', webhookController.handleWebhookPayload);
 

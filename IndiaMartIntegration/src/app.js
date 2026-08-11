@@ -5,12 +5,27 @@ const connectDB = require('./config/db');
 const indexRoutes = require("../src/routes/index")
 const { initCron } = require('./services/cronService');
 const { startLeadWorkers } = require('./services/redisQueue');
+const cors = require('cors');
 const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
+const whitelist = [process.env.FE_URL, process.env.DEPLOYED_FE_URL];
+const corsOptionsDelegate = (req, callback) => {
+  if (whitelist.indexOf(req.header("Origin")) !== -1) {
+    callback(null, {
+      origin: req.header("Origin"),
+      credentials: true,
+      methods: "GET,HEAD,PATCH,POST,PUT,DELETE",
+      allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
+    });
+  } else {
+    callback(null, { origin: false });
+  }
+};
+app.use(cors(corsOptionsDelegate));
 app.use('/api', indexRoutes);
 
 app.get('/health', (req, res) => {

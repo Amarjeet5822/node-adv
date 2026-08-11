@@ -5,19 +5,16 @@ const WhatsAppAccountSchema = new mongoose.Schema(
     tenantId: {
       type: mongoose.Schema.Types.ObjectId,
       required: true,
-      index: true,
     },
     wabaId: {
       type: String,
       required: true,
       unique: true,
-      index: true,
     },
     phoneNumberId: {
       type: String,
       required: true,
       unique: true,
-      index: true,
     },
     displayPhoneNumber: {
       type: String,
@@ -65,5 +62,30 @@ const WhatsAppAccountSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+// Tenant → WhatsApp account lookup
+WhatsAppAccountSchema.index(
+  { tenantId: 1, status: 1 }
+);
 
+// Tenant → WABA lookup
+WhatsAppAccountSchema.index(
+  { tenantId: 1, wabaId: 1 },
+  { unique: true }
+);
+
+// Tenant → Phone Number lookup
+WhatsAppAccountSchema.index(
+  { tenantId: 1, phoneNumberId: 1 },
+  { unique: true }
+);
+
+// Find accounts that need token verification
+WhatsAppAccountSchema.index(
+  { status: 1, lastTokenVerifiedAt: 1 }
+);
+
+// Find accounts by webhook subscription status
+WhatsAppAccountSchema.index(
+  { isSubscribedToWebhooks: 1, status: 1 }
+);
 module.exports = mongoose.model('WhatsAppAccount', WhatsAppAccountSchema);

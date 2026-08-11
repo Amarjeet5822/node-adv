@@ -83,6 +83,7 @@ async function sendMessage({ tenantId, recipientPhone, type = 'text', content })
       headers: {
         Authorization: `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
+        Accept: 'application/json',
       },
     });
 

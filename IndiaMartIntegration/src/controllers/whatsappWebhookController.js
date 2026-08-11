@@ -6,13 +6,13 @@ const whatsappQueueService = require('../services/whatsappQueueService');
 
 /**
  * Meta Webhook Handshake Verification
- * GET /api/v1/whatsapp/webhook
+ * GET /api/whatsapp/webhook
  */
 function verifyWebhook(req, res) {
   const mode = req.query['hub.mode'];
   const token = req.query['hub.verify_token'];
   const challenge = req.query['hub.challenge'];
-
+  console.log('[WhatsAppWebhook] Verification request received:', { mode, token, challenge });
   if (mode === 'subscribe' && token === config.webhookVerifyToken) {
     console.log('[WhatsAppWebhook] Verification success challenge acknowledged');
     return res.status(200).send(challenge);
@@ -24,7 +24,7 @@ function verifyWebhook(req, res) {
 
 /**
  * Sub-50ms Idempotent Webhook Event Ingestion
- * POST /api/v1/whatsapp/webhook
+ * POST /api/whatsapp/webhook
  */
 async function handleWebhookPayload(req, res) {
   // 1. Signature Verification (X-Hub-Signature-256)
